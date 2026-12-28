@@ -28,7 +28,6 @@ nav a:last-child { color:var(--muted); text-decoration:none; border-bottom:1px s
 .hero { min-height:92vh; display:grid; place-items:center; text-align:center; padding:40px 0 100px; position:relative; }
 .hero::before { content:"\2661"; position:absolute; font-family:serif; font-size:24rem; color:#ffffff08; line-height:1; top:3%; left:50%; transform:translateX(-50%); }
 .hero > div { animation:heroRise .9s ease-out both; }
-.hero-art { width:min(100%,720px); height:150px; margin:0 auto 34px; border:1px solid #ffffff35; border-radius:28px; background-image:linear-gradient(90deg,#0d0d1bcc,#0d0d1b22,#0d0d1bcc),url('images/festive-lights.PNG'); background-size:cover; background-position:center top; box-shadow:0 20px 60px #0007,0 0 30px #ff789822; animation:heroImageGlow 5s ease-in-out infinite alternate; }
 .eyebrow { color:var(--rose); font-size:.76rem; letter-spacing:.25em; text-transform:uppercase; font-weight:700; }
 h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(4rem, 12vw, 9.5rem); line-height:.78; font-weight:600; margin:24px 0 28px; letter-spacing:-.04em; }
 h1 em { color:var(--rose); font-style:normal; display:block; }
@@ -167,10 +166,8 @@ body[data-theme="light"] .top-countdown .time { background:#ffffffb8; border-col
 body[data-theme="light"] .top-countdown .time strong { color:#c93468; text-shadow:none; }
 body[data-theme="light"] .top-countdown .time span { color:#765d78; }
 body[data-theme="light"] .hero::before { color:#7b527210; }
-body[data-theme="light"] .hero-art { background-image:linear-gradient(90deg,#fffaf5aa,#fffaf522,#fffaf5aa),url('images/festive-lights.PNG'); border-color:#ffffff; box-shadow:0 20px 60px #7b52721f,0 0 30px #d83f7033; }
-@keyframes heroImageGlow { from { transform:scale(1); filter:saturate(1); } to { transform:scale(1.015); filter:saturate(1.2); } }
 @media (max-width:900px) { .festival-list { grid-template-columns:repeat(2,1fr); } }
-@media (max-width:700px) { .wrap{width:min(100% - 28px,1180px)} nav{margin-bottom:48px;padding:18px 15px}.radinax-logo{position:static;transform:none;order:3;margin-left:8px}.nav-actions{gap:12px}.hero{padding-top:58px}.hero-art{height:105px;margin-bottom:26px;border-radius:20px}.utility-grid{grid-template-columns:1fr}.festival-list{grid-template-columns:1fr}.festival-card{min-height:0}.letter{padding:30px}.top-countdown{margin-bottom:72px;padding:48px 18px}h1{font-size:clamp(4rem,18vw,7rem)} }
+@media (max-width:700px) { .wrap{width:min(100% - 28px,1180px)} nav{margin-bottom:48px;padding:18px 15px}.radinax-logo{position:static;transform:none;order:3;margin-left:8px}.nav-actions{gap:12px}.hero{padding-top:58px}.utility-grid{grid-template-columns:1fr}.festival-list{grid-template-columns:1fr}.festival-card{min-height:0}.letter{padding:30px}.top-countdown{margin-bottom:72px;padding:48px 18px}h1{font-size:clamp(4rem,18vw,7rem)} }
 @media (max-width:520px) { .top-countdown .timer { gap:7px; } .top-countdown .time { min-width:0; flex:1; padding:15px 5px 12px; border-radius:15px; } .top-countdown .time strong { font-size:clamp(1.7rem,10vw,2.5rem); } .top-countdown .time span { font-size:.5rem; letter-spacing:.08em; } }
 
 /* RADINAX mixed theme: glassmorphism + festival color + luxury + neon + clean spacing */
