@@ -119,6 +119,8 @@ h2 { font-size:clamp(3rem,7vw,6rem); line-height:.88; }
 .date-pill { border-color:#72e8ff55; background:#72e8ff0d; box-shadow:0 0 25px #72e8ff1a; }
 .date-pill b { color:var(--accent); }
 .new-year-wish { max-width:680px; margin-top:48px; }
+.new-year-loading { display:inline-flex; align-items:center; gap:11px; padding:12px 20px; border:1px solid #72e8ff66; border-radius:999px; color:var(--accent); background:#72e8ff0d; box-shadow:0 0 22px #72e8ff22; font-size:clamp(1rem,2.5vw,1.45rem); letter-spacing:.12em; animation:loadingGlow 2.4s ease-in-out infinite; }
+.new-year-loading::after { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 12px currentColor; animation:loadingDot 1.2s ease-in-out infinite; }
 .new-year-wish strong { color:var(--rose); font-size:clamp(3.2rem,8vw,6.5rem); }
 .new-year-wish blockquote { font-size:1.1rem; max-width:630px; }
 .utility-grid { gap:18px; margin-top:54px; }
@@ -141,6 +143,8 @@ h2 { font-size:clamp(3rem,7vw,6rem); line-height:.88; }
 .top-countdown .time:nth-child(3) { border-color:#72e8ff66; }
 .top-countdown .time:nth-child(4) { border-color:#b77aff66; }
 @keyframes countdownShine { 0%,55% { transform:translateX(-35%) rotate(12deg); opacity:0; } 70% { opacity:1; } 100% { transform:translateX(85%) rotate(12deg); opacity:0; } }
+@keyframes loadingGlow { 50% { transform:translateY(-2px); box-shadow:0 0 30px #72e8ff55; } }
+@keyframes loadingDot { 50% { opacity:.35; transform:scale(.65); } }
 .time strong { color:var(--rose); text-shadow:0 0 22px #ff789888; }
 .festival-list { grid-template-columns:repeat(3,1fr); gap:20px; }
 .festival-card { min-height:150px; padding:24px; }
