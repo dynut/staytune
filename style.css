@@ -202,3 +202,15 @@ body[data-theme="light"] .top-countdown .time span { color:#6d526f; }
 
 
 
+
+/* Sealed birthday letter and New Year flute control */
+[hidden] { display:none !important; }
+.letter-gate { max-width:760px; margin:0 auto; padding:clamp(30px,7vw,70px); text-align:center; border:1px solid #ffffff2b; border-radius:28px; background:linear-gradient(145deg,#ffffff16,#ffffff07); backdrop-filter:blur(18px); box-shadow:0 22px 70px #0007,inset 0 1px #ffffff20; }
+.letter-gate h2 { margin-bottom:18px; }
+.letter-gate .letter-intro { margin:0 auto 26px; }
+.letter-gate button, .close-letter { cursor:pointer; font:inherit; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; }
+.letter-gate button:disabled { opacity:.65; cursor:wait; }
+.letter-gate .flute-button { margin-left:10px; }
+.letter-reveal { animation:heroRise .7s ease-out both; }
+.close-letter { margin-top:18px; }
+@media (max-width:600px) { .letter-gate .flute-button { margin:10px 0 0; } }

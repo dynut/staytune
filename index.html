@@ -84,7 +84,14 @@
     </section>
 
     <section id="letter" class="wrap">
-      <div class="letter-grid">
+      <div class="letter-gate" id="letterGate">
+        <div class="section-label">A note for April 14</div>
+        <h2>Your letter is waiting.</h2>
+        <p class="letter-intro" id="letterPrompt">Come back on April 14 to open your birthday letter.</p>
+        <button class="button" id="openLetter" type="button" hidden>Open your letter</button>
+        <button class="button flute-button" id="playFlute" type="button">Play a New Year flute tune &#9835;</button>
+      </div>
+      <div class="letter-grid letter-reveal" id="letterReveal" hidden>
         <div>
           <div class="section-label">Dear Radhika</div>
           <h2>You make ordinary days feel like celebrations.</h2>
@@ -94,6 +101,7 @@
           <p>Happy birthday to my favorite person. Thank you for bringing your warmth, your laughter, and your beautiful heart into my life.</p>
           <p>May this new year give you reasons to smile every day. And whenever you need a reminder of how special you are, come back here.</p>
           <div class="signature">Always yours &#9825;</div>
+          <button class="button close-letter" id="closeLetter" type="button">Close your letter</button>
         </div>
       </div>
     </section>
@@ -122,15 +130,74 @@
       updateThemeButton();
     });
     updateThemeButton();
+    const isBirthday = (date) => date.getMonth() === 3 && date.getDate() === 14;
+    const openLetter = document.getElementById('openLetter');
+    const letterGate = document.getElementById('letterGate');
+    const letterReveal = document.getElementById('letterReveal');
+    function updateLetterGate() {
+      const available = isBirthday(new Date());
+      openLetter.hidden = !available;
+      document.getElementById('letterPrompt').textContent = available
+        ? 'Your birthday letter is ready whenever you are.'
+        : 'Come back on April 14 to open your birthday letter.';
+    }
+    updateLetterGate();
+    setInterval(updateLetterGate, 60000);
+    openLetter.addEventListener('click', () => {
+      if (!isBirthday(new Date())) return;
+      letterGate.hidden = true;
+      letterReveal.hidden = false;
+    });
+    document.getElementById('closeLetter').addEventListener('click', () => {
+      letterReveal.hidden = true;
+      letterGate.hidden = false;
+      letterGate.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // An original, gentle flute-like phrase to accompany the New Year greeting.
+    let fluteAudio;
+    document.getElementById('playFlute').addEventListener('click', async (event) => {
+      const button = event.currentTarget;
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = 'Playing the flute tune…';
+      fluteAudio ||= new (window.AudioContext || window.webkitAudioContext)();
+      await fluteAudio.resume();
+      const notes = [587.33, 698.46, 783.99, 698.46, 587.33, 523.25, 587.33, 698.46];
+      const startAt = fluteAudio.currentTime + 0.08;
+      notes.forEach((frequency, index) => {
+        const start = startAt + index * 0.48;
+        const tone = fluteAudio.createOscillator();
+        const breath = fluteAudio.createOscillator();
+        const volume = fluteAudio.createGain();
+        const breathVolume = fluteAudio.createGain();
+        tone.type = 'sine'; breath.type = 'sine';
+        tone.frequency.value = frequency; breath.frequency.value = frequency * 2;
+        volume.gain.setValueAtTime(0.0001, start);
+        volume.gain.exponentialRampToValueAtTime(0.11, start + 0.06);
+        volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.38);
+        breathVolume.gain.setValueAtTime(0.0001, start);
+        breathVolume.gain.exponentialRampToValueAtTime(0.018, start + 0.07);
+        breathVolume.gain.exponentialRampToValueAtTime(0.0001, start + 0.34);
+        tone.connect(volume).connect(fluteAudio.destination);
+        breath.connect(breathVolume).connect(fluteAudio.destination);
+        tone.start(start); breath.start(start);
+        tone.stop(start + 0.4); breath.stop(start + 0.4);
+      });
+      setTimeout(() => {
+        button.disabled = false;
+        button.textContent = 'Play a New Year flute tune ♫';
+      }, notes.length * 480 + 300);
+    });
     const target = () => {
       const now = new Date();
       let year = now.getFullYear();
       let date = new Date(year, 3, 14, 0, 0, 0);
-      if (date <= now) date = new Date(year + 1, 3, 14, 0, 0, 0);
+      if (date <= now && !isBirthday(now)) date = new Date(year + 1, 3, 14, 0, 0, 0);
       return date;
     };
     function updateCountdown() {
-      const distance = target() - new Date();
+      const distance = Math.max(0, target() - new Date());
       const values = [Math.floor(distance / 86400000), Math.floor(distance / 3600000) % 24, Math.floor(distance / 60000) % 60, Math.floor(distance / 1000) % 60];
       ['days','hours','minutes','seconds'].forEach((id, i) => document.getElementById(id).textContent = String(values[i]).padStart(2,'0'));
     }
